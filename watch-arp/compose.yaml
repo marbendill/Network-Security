@@ -1,0 +1,45 @@
+# Lab 12: four computers on one network. The scanner asks for the box office's hardware address, and the box office records it into the folder captures.
+# No way out to the internet, no ports, nothing privileged. Docker keeps 10.10.1.1 for itself.
+name: watch-arp
+
+x-computer: &computer
+  build: .
+  image: watch-arp
+  pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+  init: true
+  sysctls: { net.ipv6.conf.all.disable_ipv6: 1, net.ipv6.conf.default.disable_ipv6: 1 }
+
+services:
+  scanner:
+    <<: *computer
+    container_name: scanner
+    hostname: scanner
+    cap_add: [NET_ADMIN, NET_RAW]
+    networks: { lobby: { ipv4_address: 10.10.1.10, mac_address: "02:00:0a:0a:01:0a" } }
+
+  boxoffice:
+    <<: *computer
+    container_name: boxoffice
+    hostname: boxoffice
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes: ["./captures:/captures"]
+    # the recorder doesn't write as root, so the folder has to be open to it (matters on Linux)
+    command: sh -c 'chmod 1777 /captures; exec sleep infinity'
+    networks: { lobby: { ipv4_address: 10.10.1.20, mac_address: "02:00:0a:0a:01:14" } }
+
+  printer:
+    <<: *computer
+    container_name: printer
+    hostname: printer
+    networks: { lobby: { ipv4_address: 10.10.1.30, mac_address: "02:00:0a:0a:01:1e" } }
+
+  web:
+    <<: *computer
+    container_name: web
+    hostname: web
+    networks: { lobby: { ipv4_address: 10.10.1.40, mac_address: "02:00:0a:0a:01:28" } }
+
+networks:
+  lobby:
+    internal: true
+    ipam: { config: [{ subnet: 10.10.1.0/24, gateway: 10.10.1.1 }] }

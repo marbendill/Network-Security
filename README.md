@@ -29,19 +29,26 @@ They're written for beginners: every step says what you should see when it worke
 | [Lab 9: Create a Kali Linux VM on a Mac](https://youtu.be/ioN51_a7sSg) | [VMware guide](windows-vmware-workstation/README.md), steps 5 to 8. It's easier on Windows, because Kali has a ready-made one |
 | [Lab 10: Install Wireshark and Capture Your First Packets](https://youtu.be/omxD4a9cE0A) | Same as in the video. Install Docker with the [Docker guide](windows-docker/README.md) first, then use [`first-packets/`](first-packets/README.md) |
 | [Lab 11: Find the Mistake in a Network Diagram](https://youtu.be/2lz66SxbX58) | Same as in the video. Use [`wrong-diagram/`](wrong-diagram/README.md) |
+| Lab 12: Watch ARP Happen in Wireshark (video coming) | Same as in the video. Use [`watch-arp/`](watch-arp/README.md) |
 
-## Lab files
+## All the labs
 
 | Folder | What it is |
 |---|---|
 | [`docker-on-mac/`](docker-on-mac/README.md) | [Lab 1](https://youtu.be/R-UvtWtLhvw): the commands and links, for a Mac |
-| [`two-computers/`](two-computers) | [Lab 2](https://youtu.be/uJdrE8EbbvQ): the two small computers, for Windows, Mac and Linux |
+| [`two-computers/`](two-computers/README.md) | [Lab 2](https://youtu.be/uJdrE8EbbvQ): two small computers and a ping, for Windows, Mac and Linux |
+| [`parallels-on-mac/`](parallels-on-mac/README.md) | [Lab 3](https://youtu.be/Rlr4_QP0uao): the price, the right version and the settings, for a Mac |
 | [`docker-on-ubuntu/`](docker-on-ubuntu/README.md) | [Lab 4](https://youtu.be/noIbczrSn1Y): every command, for Ubuntu in a VM on a Mac |
+| [`windows-11-on-mac/`](windows-11-on-mac/README.md) | [Lab 5](https://youtu.be/zm9BfoKwbsw): the license, the settings and the snapshot, for a Mac with Apple silicon |
+| [`vm-networks/`](vm-networks/README.md) | [Lab 6](https://youtu.be/G5h0EQyi1o0): the three networks and the commands to check them, for Parallels on a Mac |
+| [`fusion-on-mac/`](fusion-on-mac/README.md) | [Lab 7](https://youtu.be/H74fgTViXrA): the free download and the settings, for a Mac |
+| [`virtualbox-on-mac/`](virtualbox-on-mac/README.md) | [Lab 8](https://youtu.be/ujyRgXtmH9s): the right download, the check and the settings, for a Mac |
 | [`kali-on-mac/`](kali-on-mac/README.md) | [Lab 9](https://youtu.be/ioN51_a7sSg): the commands, settings and links, for a Mac with Apple silicon |
 | [`first-packets/`](first-packets/README.md) | [Lab 10](https://youtu.be/omxD4a9cE0A): two computers and a packet recorder, for Windows, Mac and Linux |
 | [`wrong-diagram/`](wrong-diagram/README.md) | [Lab 11](https://youtu.be/2lz66SxbX58): four computers and a diagram with one mistake, for Windows, Mac and Linux |
+| [`watch-arp/`](watch-arp/README.md) | Lab 12 (video coming): four computers and a packet recorder, for Windows, Mac and Linux |
 
-Labs 3, 5, 6, 7 and 8 don't have files. To get everything at once, click the green **Code** button at the top of the page, and then **Download ZIP**.
+Labs 1 and 3 to 9 are written steps, without files. To get everything at once, click the green **Code** button at the top of the page, and then **Download ZIP**.
 
 Use these labs only on computers you own. Nothing in them is meant to be pointed at real systems.
 
