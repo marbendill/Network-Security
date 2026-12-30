@@ -1,0 +1,24 @@
+# Two computers on one network with no way out: no ports, nothing privileged, no internet.
+name: two-computers
+
+services:
+  scanner:
+    build: .
+    image: two-computers
+    container_name: scanner
+    hostname: scanner
+    init: true
+    networks: { lobby: { ipv4_address: 10.10.1.10 } }
+
+  boxoffice:
+    build: .
+    image: two-computers
+    container_name: boxoffice
+    hostname: boxoffice
+    init: true
+    networks: { lobby: { ipv4_address: 10.10.1.20 } }
+
+networks:
+  lobby:
+    internal: true
+    ipam: { config: [{ subnet: 10.10.1.0/24, gateway: 10.10.1.1 }] }
