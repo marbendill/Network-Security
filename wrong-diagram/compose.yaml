@@ -1,0 +1,47 @@
+# Lab 11: four computers on one network, and a diagram with one mistake on it.
+# Careful: the real addresses are in this file. Find the mistake with the commands first.
+# No way out to the internet, no ports, nothing privileged.
+name: wrong-diagram
+
+services:
+  scanner:
+    build: .
+    image: wrong-diagram
+    pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+    container_name: scanner
+    hostname: scanner
+    init: true
+    networks: { lobby: { ipv4_address: 10.10.1.10 } }
+
+  boxoffice:
+    build: .
+    image: wrong-diagram
+    pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+    container_name: boxoffice
+    hostname: boxoffice
+    init: true
+    networks: { lobby: { ipv4_address: 10.10.1.20 } }
+
+  printer:
+    build: .
+    image: wrong-diagram
+    pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+    container_name: printer
+    hostname: printer
+    init: true
+    networks: { lobby: { ipv4_address: 10.10.1.30 } }
+
+  web:
+    build: .
+    image: wrong-diagram
+    pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+    container_name: web
+    hostname: web
+    init: true
+    command: nginx -g 'daemon off;'
+    networks: { lobby: { ipv4_address: 10.10.1.40 } }
+
+networks:
+  lobby:
+    internal: true
+    ipam: { config: [{ subnet: 10.10.1.0/24, gateway: 10.10.1.1 }] }

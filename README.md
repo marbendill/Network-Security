@@ -26,12 +26,21 @@ They're written for beginners: every step says what you should see when it worke
 | Lab 7: Install VMware Fusion Pro on a Mac | [VMware guide](windows-vmware-workstation/README.md), steps 1 to 4 |
 | Lab 8: Install VirtualBox on a Mac | You don't need it. One program for virtual machines is enough |
 | Lab 9: Create a Kali Linux VM on a Mac | [VMware guide](windows-vmware-workstation/README.md), steps 5 to 8. It's easier on Windows, because Kali has a ready-made one |
+| Lab 10: Install Wireshark and Capture Your First Packets | Same as in the video. Install Docker with the [Docker guide](windows-docker/README.md) first, then use [`first-packets/`](first-packets/README.md) |
+| Lab 11: Find the Mistake in a Network Diagram | Same as in the video. Use [`wrong-diagram/`](wrong-diagram/README.md) |
 
 ## Lab files
 
 | Folder | What it is |
 |---|---|
-| [`two-computers/`](two-computers) | The two small computers of Lab 2, for Windows, Mac and Linux |
+| [`docker-on-mac/`](docker-on-mac/README.md) | Lab 1: the commands and links, for a Mac |
+| [`two-computers/`](two-computers) | Lab 2: the two small computers, for Windows, Mac and Linux |
+| [`docker-on-ubuntu/`](docker-on-ubuntu/README.md) | Lab 4: every command, for Ubuntu in a VM on a Mac |
+| [`kali-on-mac/`](kali-on-mac/README.md) | Lab 9: the commands, settings and links, for a Mac with Apple silicon |
+| [`first-packets/`](first-packets/README.md) | Lab 10: two computers and a packet recorder, for Windows, Mac and Linux |
+| [`wrong-diagram/`](wrong-diagram/README.md) | Lab 11: four computers and a diagram with one mistake, for Windows, Mac and Linux |
+
+Labs 3, 5, 6, 7 and 8 don't have files. To get everything at once, click the green **Code** button at the top of the page, and then **Download ZIP**.
 
 Use these labs only on computers you own. Nothing in them is meant to be pointed at real systems.
 
@@ -40,7 +49,7 @@ Use these labs only on computers you own. Nothing in them is meant to be pointed
 You're welcome to use these labs to learn, teach and experiment. You just can't make money from them.
 
 - **Code** (Dockerfiles and compose files): [PolyForm Noncommercial 1.0.0](LICENSE).
-- **Guides** (the `README.md` files): [CC BY-NC-SA 4.0](LICENSE-docs). Credit "Marbendill" and link to the
+- **Guides** (the `README.md` files and the diagram): [CC BY-NC-SA 4.0](LICENSE-docs). Credit "Marbendill" and link to the
   [YouTube channel](https://www.youtube.com/@MarbendillLLC). If you share a changed version, use the same license.
 
 **Instructors** may use these labs in classes, paid or not. Just don't sell the labs themselves or repackage them
