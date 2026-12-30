@@ -1,7 +1,8 @@
 # Network Security Labs
 
 Written instructions and lab files that go with the Marbendill network security videos on
-[YouTube](https://www.youtube.com/@MarbendillLLC).
+[YouTube](https://www.youtube.com/@MarbendillLLC). All the videos, in the order to watch them, are in the
+[Network Security Course playlist](https://www.youtube.com/playlist?list=PLIC_T5HCnwew).
 
 The first lab videos are recorded on a Mac. **If you have a Windows computer, use these two guides instead of Labs 1 to 9.**
 They're written for beginners: every step says what you should see when it worked.
@@ -17,28 +18,28 @@ They're written for beginners: every step says what you should see when it worke
 
 | Video | On Windows |
 |---|---|
-| Lab 1: Install Docker Desktop on a Mac | [Docker guide](windows-docker/README.md), steps 1 to 4 |
-| Lab 2: Connect Two Computers With Docker | [Docker guide](windows-docker/README.md), steps 5 to 10. Same commands as in the video |
-| Lab 3: Install Parallels Desktop on a Mac | Parallels Desktop is a Mac program. Use the [VMware guide](windows-vmware-workstation/README.md), steps 1 to 4 |
-| Lab 4: Install Docker on Ubuntu Linux in a VM | You don't need it. Docker Desktop from the Docker guide does the same job |
-| Lab 5: Create a Windows 11 VM on a Mac | You don't need it. You already have Windows |
-| Lab 6: Shared, Bridged or Host-Only | [VMware guide](windows-vmware-workstation/README.md), steps 9 and 10. The three choices are the same, but VMware calls "shared" **NAT** |
-| Lab 7: Install VMware Fusion Pro on a Mac | [VMware guide](windows-vmware-workstation/README.md), steps 1 to 4 |
-| Lab 8: Install VirtualBox on a Mac | You don't need it. One program for virtual machines is enough |
-| Lab 9: Create a Kali Linux VM on a Mac | [VMware guide](windows-vmware-workstation/README.md), steps 5 to 8. It's easier on Windows, because Kali has a ready-made one |
-| Lab 10: Install Wireshark and Capture Your First Packets | Same as in the video. Install Docker with the [Docker guide](windows-docker/README.md) first, then use [`first-packets/`](first-packets/README.md) |
-| Lab 11: Find the Mistake in a Network Diagram | Same as in the video. Use [`wrong-diagram/`](wrong-diagram/README.md) |
+| [Lab 1: Install Docker Desktop on a Mac](https://youtu.be/R-UvtWtLhvw) | [Docker guide](windows-docker/README.md), steps 1 to 4 |
+| [Lab 2: Connect Two Computers With Docker](https://youtu.be/uJdrE8EbbvQ) | [Docker guide](windows-docker/README.md), steps 5 to 10. Same commands as in the video |
+| [Lab 3: Install Parallels Desktop on a Mac](https://youtu.be/Rlr4_QP0uao) | Parallels Desktop is a Mac program. Use the [VMware guide](windows-vmware-workstation/README.md), steps 1 to 4 |
+| [Lab 4: Install Docker on Ubuntu Linux in a VM](https://youtu.be/noIbczrSn1Y) | You don't need it. Docker Desktop from the Docker guide does the same job |
+| [Lab 5: Create a Windows 11 VM on a Mac](https://youtu.be/zm9BfoKwbsw) | You don't need it. You already have Windows |
+| [Lab 6: Shared, Bridged or Host-Only](https://youtu.be/G5h0EQyi1o0) | [VMware guide](windows-vmware-workstation/README.md), steps 9 and 10. The three choices are the same, but VMware calls "shared" **NAT** |
+| [Lab 7: Install VMware Fusion Pro on a Mac](https://youtu.be/H74fgTViXrA) | [VMware guide](windows-vmware-workstation/README.md), steps 1 to 4 |
+| [Lab 8: Install VirtualBox on a Mac](https://youtu.be/ujyRgXtmH9s) | You don't need it. One program for virtual machines is enough |
+| [Lab 9: Create a Kali Linux VM on a Mac](https://youtu.be/ioN51_a7sSg) | [VMware guide](windows-vmware-workstation/README.md), steps 5 to 8. It's easier on Windows, because Kali has a ready-made one |
+| [Lab 10: Install Wireshark and Capture Your First Packets](https://youtu.be/omxD4a9cE0A) | Same as in the video. Install Docker with the [Docker guide](windows-docker/README.md) first, then use [`first-packets/`](first-packets/README.md) |
+| [Lab 11: Find the Mistake in a Network Diagram](https://youtu.be/2lz66SxbX58) | Same as in the video. Use [`wrong-diagram/`](wrong-diagram/README.md) |
 
 ## Lab files
 
 | Folder | What it is |
 |---|---|
-| [`docker-on-mac/`](docker-on-mac/README.md) | Lab 1: the commands and links, for a Mac |
-| [`two-computers/`](two-computers) | Lab 2: the two small computers, for Windows, Mac and Linux |
-| [`docker-on-ubuntu/`](docker-on-ubuntu/README.md) | Lab 4: every command, for Ubuntu in a VM on a Mac |
-| [`kali-on-mac/`](kali-on-mac/README.md) | Lab 9: the commands, settings and links, for a Mac with Apple silicon |
-| [`first-packets/`](first-packets/README.md) | Lab 10: two computers and a packet recorder, for Windows, Mac and Linux |
-| [`wrong-diagram/`](wrong-diagram/README.md) | Lab 11: four computers and a diagram with one mistake, for Windows, Mac and Linux |
+| [`docker-on-mac/`](docker-on-mac/README.md) | [Lab 1](https://youtu.be/R-UvtWtLhvw): the commands and links, for a Mac |
+| [`two-computers/`](two-computers) | [Lab 2](https://youtu.be/uJdrE8EbbvQ): the two small computers, for Windows, Mac and Linux |
+| [`docker-on-ubuntu/`](docker-on-ubuntu/README.md) | [Lab 4](https://youtu.be/noIbczrSn1Y): every command, for Ubuntu in a VM on a Mac |
+| [`kali-on-mac/`](kali-on-mac/README.md) | [Lab 9](https://youtu.be/ioN51_a7sSg): the commands, settings and links, for a Mac with Apple silicon |
+| [`first-packets/`](first-packets/README.md) | [Lab 10](https://youtu.be/omxD4a9cE0A): two computers and a packet recorder, for Windows, Mac and Linux |
+| [`wrong-diagram/`](wrong-diagram/README.md) | [Lab 11](https://youtu.be/2lz66SxbX58): four computers and a diagram with one mistake, for Windows, Mac and Linux |
 
 Labs 3, 5, 6, 7 and 8 don't have files. To get everything at once, click the green **Code** button at the top of the page, and then **Download ZIP**.
 
