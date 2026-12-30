@@ -30,6 +30,11 @@ They're written for beginners: every step says what you should see when it worke
 | [Lab 10: Install Wireshark and Capture Your First Packets](https://youtu.be/omxD4a9cE0A) | Same as in the video. Install Docker with the [Docker guide](windows-docker/README.md) first, then use [`first-packets/`](first-packets/README.md) |
 | [Lab 11: Find the Mistake in a Network Diagram](https://youtu.be/2lz66SxbX58) | Same as in the video. Use [`wrong-diagram/`](wrong-diagram/README.md) |
 | Lab 12: Watch ARP Happen in Wireshark (video coming) | Same as in the video. Use [`watch-arp/`](watch-arp/README.md) |
+| Lab 13: Set IP Addresses by Hand, Then Break Them (video coming) | Same commands as in the video, in the Kali from the [VMware guide](windows-vmware-workstation/README.md). Use [`change-the-mask/`](change-the-mask/README.md) |
+| Lab 14: Build a Network With Four Subnets and One Router in Docker (video coming) | Same as in the video. Use [`four-subnets/`](four-subnets/README.md) |
+| Lab 15: Split One Switch Into Two VLANs on Kali Linux (video coming) | Same commands as in the video, in the Kali from the [VMware guide](windows-vmware-workstation/README.md). Use [`two-vlans/`](two-vlans/README.md) |
+| Lab 16: Add Static Routes by Hand, in Both Directions (video coming) | Same as in the video. Use [`static-routes/`](static-routes/README.md) |
+| Lab 17: Turn On OSPF, Then Break a Link (video coming) | Same as in the video. Use [`break-a-link/`](break-a-link/README.md) |
 
 ## All the labs
 
@@ -47,6 +52,11 @@ They're written for beginners: every step says what you should see when it worke
 | [`first-packets/`](first-packets/README.md) | [Lab 10](https://youtu.be/omxD4a9cE0A): two computers and a packet recorder, for Windows, Mac and Linux |
 | [`wrong-diagram/`](wrong-diagram/README.md) | [Lab 11](https://youtu.be/2lz66SxbX58): four computers and a diagram with one mistake, for Windows, Mac and Linux |
 | [`watch-arp/`](watch-arp/README.md) | Lab 12 (video coming): four computers and a packet recorder, for Windows, Mac and Linux |
+| [`change-the-mask/`](change-the-mask/README.md) | Lab 13 (video coming): two computers with addresses you set by hand, in two Kali VMs or two containers |
+| [`four-subnets/`](four-subnets/README.md) | Lab 14 (video coming): five computers in four subnets and one router, for Windows, Mac and Linux |
+| [`two-vlans/`](two-vlans/README.md) | Lab 15 (video coming): one switch and four computers made out of software, for a Kali VM |
+| [`static-routes/`](static-routes/README.md) | Lab 16 (video coming): two routers that don't know the way yet, for Windows, Mac and Linux |
+| [`break-a-link/`](break-a-link/README.md) | Lab 17 (video coming): three routers with OSPF, for Windows, Mac and Linux |
 
 Labs 1 and 3 to 9 are written steps, without files. To get everything at once, click the green **Code** button at the top of the page, and then **Download ZIP**.
 

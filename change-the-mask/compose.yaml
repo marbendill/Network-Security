@@ -1,0 +1,30 @@
+# Lab 13, the small version: two containers instead of two VMs. You give them their addresses by hand, so the ones here don't matter.
+# No way out to the internet, no ports, nothing privileged. Docker keeps 10.77.0.1 for itself.
+name: change-the-mask
+
+x-computer: &computer
+  build: .
+  image: change-the-mask
+  pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+  init: true
+  cap_add: [NET_ADMIN, NET_RAW]
+  sysctls: { net.ipv6.conf.all.disable_ipv6: 1, net.ipv6.conf.default.disable_ipv6: 1 }
+
+services:
+  first:
+    <<: *computer
+    container_name: first
+    hostname: first
+    networks: { private: { ipv4_address: 10.77.200.1 } }
+
+  second:
+    <<: *computer
+    container_name: second
+    hostname: second
+    networks: { private: { ipv4_address: 10.77.200.2 } }
+
+# /16 and not /24: on a network without a way out, Docker may drop packets with an address outside of this range.
+networks:
+  private:
+    internal: true
+    ipam: { config: [{ subnet: 10.77.0.0/16, gateway: 10.77.0.1 }] }
