@@ -76,12 +76,18 @@ Labs 1 and 3 to 9 are written steps, without files. To get everything at once, c
 
 Use these labs only on computers you own. Nothing in them is meant to be pointed at real systems.
 
+## Handouts
+
+| File | What it is |
+|---|---|
+| [`protocols-on-one-page.pdf`](handouts/protocols-on-one-page.pdf) | Lecture 41 (video coming): eight protocols for mail, files and network health, with their ports and the safer versions, on one page to print |
+
 ## License
 
 You're welcome to use these labs to learn, teach and experiment. You just can't make money from them.
 
 - **Code** (Dockerfiles and compose files): [PolyForm Noncommercial 1.0.0](LICENSE).
-- **Guides** (the `README.md` files and the diagram): [CC BY-NC-SA 4.0](LICENSE-docs). Credit "Marbendill" and link to the
+- **Guides** (the `README.md` files, the diagram and the handouts): [CC BY-NC-SA 4.0](LICENSE-docs). Credit "Marbendill" and link to the
   [YouTube channel](https://www.youtube.com/@MarbendillLLC). If you share a changed version, use the same license.
 
 **Instructors** may use these labs in classes, paid or not. Just don't sell the labs themselves or repackage them
