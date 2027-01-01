@@ -1,0 +1,55 @@
+# Lab 18: three connections. One works, one is refused, one times out. You record all three into the folder captures.
+# No way out to the internet, no ports, nothing privileged.
+name: three-connections
+
+x-computer: &computer
+  build: .
+  image: three-connections
+  pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+  init: true
+  cap_add: [NET_ADMIN, NET_RAW]  # to set a route, and to record packets with tcpdump
+  sysctls: { net.ipv6.conf.all.disable_ipv6: 1, net.ipv6.conf.default.disable_ipv6: 1 }
+
+services:
+  # The staff computer. You record and you connect from here. Everything for another network goes to the router r1.
+  staff1:
+    <<: *computer
+    container_name: staff1
+    hostname: staff1
+    # the recorder doesn't write as root, so the folder captures has to be open to it (matters on Linux)
+    command: sh -c "chmod 1777 /captures; ip route replace default via 10.50.0.129; exec sleep infinity"
+    volumes: ["./captures:/captures"]
+    networks: { staff: { ipv4_address: 10.50.0.140 } }
+
+  # The router between the two networks. Nothing lives at 10.50.0.235. A router normally sends back a note that says so.
+  # The iptables line makes this one throw those packets away without a word, the way a lot of firewalls do.
+  r1:
+    <<: *computer
+    container_name: r1
+    hostname: r1
+    sysctls: { net.ipv4.ip_forward: 1, net.ipv6.conf.all.disable_ipv6: 1, net.ipv6.conf.default.disable_ipv6: 1 }
+    command: sh -c "iptables -A FORWARD -d 10.50.0.235 -j DROP; exec sleep infinity"
+    networks:
+      staff: { ipv4_address: 10.50.0.129 }
+      servers: { ipv4_address: 10.50.0.225 }
+
+  # The web server. nginx answers on port 80. No program uses port 8080, and that is on purpose.
+  web:
+    <<: *computer
+    container_name: web
+    hostname: web
+    command: sh -c "ip route replace default via 10.50.0.225; exec nginx -g 'daemon off;'"
+    configs: [{ source: page, target: /var/www/html/index.html }]
+    networks: { servers: { ipv4_address: 10.50.0.230 } }
+
+configs:
+  page:
+    content: |
+      <h1>Ghost Lobby</h1>
+      <p>Welcome! The doors open at 7 PM.</p>
+
+# macvlan and not Docker's normal kind (bridge): there, Docker drops what a router container passes on.
+# "gateway" is the address Docker keeps for itself.
+networks:
+  staff: { driver: macvlan, internal: true, ipam: { config: [{ subnet: 10.50.0.128/26, gateway: 10.50.0.190 }] } }
+  servers: { driver: macvlan, internal: true, ipam: { config: [{ subnet: 10.50.0.224/28, gateway: 10.50.0.238 }] } }

@@ -1,0 +1,67 @@
+# Lab 23: two locations on a pretend internet, and a WireGuard tunnel between them. You make the keys and start the tunnel yourself.
+# No way out to the real internet, no ports, nothing privileged.
+name: vpn-tunnel
+
+x-shop: &shop
+  build: .
+  image: vpn-tunnel
+  pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+  init: true
+  working_dir: /root
+  cap_add: [NET_ADMIN, NET_RAW]  # to make the tunnel, and to record packets with tcpdump
+  devices: [/dev/net/tun]  # only needed when Docker has no WireGuard built in: wireguard-go uses it
+  sysctls: { net.ipv6.conf.all.disable_ipv6: 1, net.ipv6.conf.default.disable_ipv6: 1 }
+  # Puts the settings file where WireGuard looks for it. It is a copy in the container, so your private key goes away with the lab.
+  # The recorder doesn't write as root, so the folder captures has to be open to it (matters on Linux).
+  command: sh -c "chmod 1777 /captures; install -m 600 /wg0.start /etc/wireguard/wg0.conf; exec sleep infinity"
+  volumes:
+    - ./exchange:/exchange  # shared by both locations: only public keys go in here
+    - ./captures:/captures
+
+services:
+  shop1:
+    <<: *shop
+    container_name: shop1
+    hostname: shop1
+    configs: [{ source: shop1, target: /wg0.start }, { source: nano, target: /root/.nanorc }]
+    networks: { internet: { ipv4_address: 203.0.113.10 } }
+
+  shop2:
+    <<: *shop
+    container_name: shop2
+    hostname: shop2
+    configs: [{ source: shop2, target: /wg0.start }, { source: nano, target: /root/.nanorc }]
+    networks: { internet: { ipv4_address: 203.0.113.20 } }
+
+# The settings files. Two lines in each are for you: your own private key, and the other side's public key.
+configs:
+  shop1:
+    content: |
+      [Interface]
+      Address = 10.50.0.249/30
+      ListenPort = 51820
+      PrivateKey = PASTE-MY-PRIVATE-KEY
+
+      [Peer]
+      PublicKey = PASTE-THEIR-PUBLIC-KEY
+      Endpoint = 203.0.113.20:51820
+      AllowedIPs = 10.50.0.250/32
+  shop2:
+    content: |
+      [Interface]
+      Address = 10.50.0.250/30
+      ListenPort = 51820
+      PrivateKey = PASTE-MY-PRIVATE-KEY
+
+      [Peer]
+      PublicKey = PASTE-THEIR-PUBLIC-KEY
+      Endpoint = 203.0.113.10:51820
+      AllowedIPs = 10.50.0.249/32
+  # nano shows line numbers
+  nano:
+    content: |
+      set linenumbers
+
+# "gateway" is the address Docker keeps for itself.
+networks:
+  internet: { driver: macvlan, internal: true, ipam: { config: [{ subnet: 203.0.113.0/24, gateway: 203.0.113.254 }] } }

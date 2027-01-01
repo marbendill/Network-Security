@@ -1,0 +1,100 @@
+# Lab 22: catch a password in HTTP, then turn on HTTPS and look again. The router records both into the folder captures.
+# No way out to the internet, no ports, nothing privileged. The name and the password in this lab are made up.
+name: http-https
+
+x-computer: &computer
+  build: .
+  image: http-https
+  pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+  init: true
+  cap_add: [NET_ADMIN, NET_RAW]  # to set a route, and to record packets with tcpdump
+  sysctls: { net.ipv6.conf.all.disable_ipv6: 1, net.ipv6.conf.default.disable_ipv6: 1 }
+
+services:
+  # A fan's computer. The command gets the certificate of the lab's own CA from web and puts it into /lab. It isn't trusted yet: that's your job.
+  fan1:
+    <<: *computer
+    container_name: fan1
+    hostname: fan1
+    extra_hosts: ["tickets.ghostlobby.test:10.50.0.230"]  # there is no DNS server here, so the name stands in /etc/hosts
+    command: sh -c "ip route replace default via 10.50.0.1; until curl -sf -o /lab/ca.crt http://10.50.0.230/ca.crt; do sleep 0.5; done; exec sleep infinity"
+    networks: { fans: { ipv4_address: 10.50.0.10 } }
+
+  # The router. eth0 is on the fans' side, eth1 on the servers' side.
+  router:
+    <<: *computer
+    container_name: router
+    hostname: router
+    sysctls: { net.ipv4.ip_forward: 1, net.ipv6.conf.all.disable_ipv6: 1, net.ipv6.conf.default.disable_ipv6: 1 }
+    # the recorder doesn't write as root, so the folder captures has to be open to it (matters on Linux)
+    command: sh -c "chmod 1777 /captures; exec sleep infinity"
+    volumes: ["./captures:/captures"]
+    networks:
+      fans: { ipv4_address: 10.50.0.1, interface_name: eth0 }
+      servers: { ipv4_address: 10.50.0.225, interface_name: eth1 }
+
+  # The web server. /lab/start.sh is at the end of this file.
+  web:
+    <<: *computer
+    container_name: web
+    hostname: web
+    command: sh /lab/start.sh
+    configs:
+      - { source: start, target: /lab/start.sh }
+      - { source: http, target: /etc/nginx/sites-enabled/default }
+      - { source: signin, target: /etc/nginx/signin.conf }
+      - { source: https, target: /lab/https.conf }
+    networks: { servers: { ipv4_address: 10.50.0.230 } }
+
+configs:
+  # Makes a small certificate authority (CA), a certificate for tickets.ghostlobby.test that this CA signs, and starts nginx.
+  # All of it is new every time the lab starts, and it is gone after docker compose down.
+  start:
+    content: |
+      ip route replace default via 10.50.0.225
+      cd /lab
+      openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=Ghost Lobby Lab CA" -keyout ca.key -out ca.crt
+      openssl req -newkey rsa:2048 -nodes -subj "/CN=tickets.ghostlobby.test" -keyout web.key -out web.csr
+      printf "subjectAltName=DNS:tickets.ghostlobby.test\nbasicConstraints=CA:FALSE\n" > web.ext
+      openssl x509 -req -in web.csr -CA ca.crt -CAkey ca.key -days 30 -extfile web.ext -out web.crt
+      exec nginx -g "daemon off;"
+
+  # The site as it is at the start: port 80, no encryption.
+  http:
+    content: |
+      server {
+          listen 80;
+          server_name tickets.ghostlobby.test;
+          include /etc/nginx/signin.conf;
+          # so that fan1 can get the CA's certificate
+          location = /ca.crt { root /lab; }
+      }
+
+  # The sign-in page. There is no real account behind it: whoever sends the form gets the same answer.
+  signin:
+    content: |
+      location = /signin {
+          default_type text/html;
+          if ($$request_method = POST) { return 200 "<p>Welcome back, fan1. You are signed in.</p>\n"; }
+          return 200 "<form method=post><input name=user> <input name=password type=password> <button>Sign in</button></form>\n";
+      }
+
+  # The settings you copy into /etc/nginx/conf.d/ to turn on HTTPS.
+  https:
+    content: |
+      server {
+          listen 443 ssl;
+          server_name tickets.ghostlobby.test;
+
+          ssl_certificate     /lab/web.crt;
+          ssl_certificate_key /lab/web.key;
+          ssl_protocols       TLSv1.2 TLSv1.3;
+
+          include /etc/nginx/signin.conf;
+      }
+
+# macvlan and not Docker's normal kind (bridge): there, Docker drops what a router container passes on.
+# "gateway" is the address Docker keeps for itself.
+networks:
+  fans: { driver: macvlan, internal: true, ipam: { config: [{ subnet: 10.50.0.0/25, gateway: 10.50.0.126 }] } }
+  servers: { driver: macvlan, internal: true, ipam: { config: [{ subnet: 10.50.0.224/28, gateway: 10.50.0.238 }] } }

@@ -1,0 +1,115 @@
+# Lab 24: Suricata watches the traffic to a web server. You write a rule, load it, and set it off.
+# No way out to the real internet, no ports, nothing privileged.
+name: first-alert
+
+x-computer: &computer
+  build: .
+  image: first-alert
+  pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+  init: true
+  cap_add: [NET_ADMIN, NET_RAW]  # to set a route, and to look at packets
+  sysctls: { net.ipv6.conf.all.disable_ipv6: 1, net.ipv6.conf.default.disable_ipv6: 1 }
+
+services:
+  # A stranger on the pretend internet.
+  outsider:
+    <<: *computer
+    container_name: outsider
+    hostname: outsider
+    command: sh -c "ip route add 10.50.0.0/24 via 203.0.113.10; exec sleep infinity"
+    networks: { internet: { ipv4_address: 203.0.113.66 } }
+
+  # The box in the middle. All traffic goes through it, and Suricata runs here. You start it yourself.
+  # Its two network cards are called outside and servers.
+  fw:
+    <<: *computer
+    container_name: fw
+    hostname: fw
+    cap_add: [NET_ADMIN, NET_RAW, SYS_NICE]  # SYS_NICE: Suricata sets the priority of its own threads
+    sysctls: { net.ipv4.ip_forward: 1, net.ipv6.conf.all.disable_ipv6: 1, net.ipv6.conf.default.disable_ipv6: 1 }
+    command: sh -c "mkdir -p /lab/logs; exec sleep infinity"
+    configs:
+      - { source: suricata, target: /lab/suricata.yaml }
+      - { source: rules, target: /lab/rules/ghost.rules }
+      - { source: nano, target: /root/.nanorc }
+    networks:
+      internet: { ipv4_address: 203.0.113.10, interface_name: outside }
+      servers: { ipv4_address: 10.50.0.225, interface_name: servers }
+
+  # The web server. It has one page. There is no page called admin, and that doesn't matter.
+  web:
+    <<: *computer
+    container_name: web
+    hostname: web
+    command: sh -c "ip route replace default via 10.50.0.225; exec nginx -g 'daemon off;'"
+    configs: [{ source: page, target: /var/www/html/index.html }]
+    networks: { servers: { ipv4_address: 10.50.0.230 } }
+
+configs:
+  # The rule that is already there.
+  rules:
+    content: |
+      alert icmp any any -> 10.50.0.230 any (msg:"LAB ping to web"; itype:8; sid:1000001; rev:1;)
+
+  # The settings of Suricata, only what this lab needs.
+  # checksum-validation no: packets between containers can have unfinished checksums, and Suricata would skip those.
+  suricata:
+    content: |
+      %YAML 1.1
+      ---
+      vars:
+        address-groups:
+          HOME_NET: "10.50.0.0/24"
+          EXTERNAL_NET: "!$$HOME_NET"
+      default-rule-path: /lab/rules
+      rule-files:
+        - ghost.rules
+      default-log-dir: /lab/logs/
+      stats: { enabled: no }
+      outputs:
+        - fast:
+            enabled: yes
+            filename: fast.log
+            append: yes
+      logging:
+        default-log-level: notice
+        outputs:
+          - console:
+              enabled: yes
+          - file:
+              enabled: yes
+              level: info
+              filename: suricata.log
+      af-packet:
+        - interface: outside
+          cluster-id: 99
+          cluster-type: cluster_flow
+          defrag: yes
+          checksum-checks: no
+      capture:
+        checksum-validation: no
+      stream:
+        checksum-validation: no
+      app-layer:
+        protocols:
+          http:
+            enabled: yes
+      classification-file: /etc/suricata/classification.config
+      reference-config-file: /etc/suricata/reference.config
+
+  page:
+    content: |
+      <h1>Ghost Lobby tickets</h1>
+      <p>Friday, 8 PM. Doors open at 7.</p>
+
+  # nano shows line numbers, and folds a long line on the screen. In the file it stays one line.
+  nano:
+    content: |
+      set linenumbers
+      set softwrap
+
+# macvlan and not Docker's normal kind (bridge): there, Docker drops what a router container passes on.
+# "gateway" is the address Docker keeps for itself.
+networks:
+  internet: { driver: macvlan, internal: true, ipam: { config: [{ subnet: 203.0.113.0/24, gateway: 203.0.113.254 }] } }
+  servers: { driver: macvlan, internal: true, ipam: { config: [{ subnet: 10.50.0.224/28, gateway: 10.50.0.238 }] } }

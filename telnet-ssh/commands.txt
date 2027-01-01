@@ -1,0 +1,23 @@
+The commands of this lab, in order. You can copy them from here.
+The account is made up: name tester, password lobby-test-only
+
+Start the lab
+  docker compose up -d
+
+First window: record the Telnet sign-in (Control and C stops it)
+  docker compose exec staff1 tcpdump -i eth0 -w /captures/telnet.pcap
+
+Second window: sign in with Telnet, then type whoami and exit
+  docker compose exec staff1 telnet 10.50.0.229
+
+First window: record the SSH sign-in (Control and C stops it)
+  docker compose exec staff1 tcpdump -i eth0 -w /captures/ssh.pcap
+
+Second window: sign in with SSH, then type whoami and exit
+  docker compose exec staff1 ssh tester@10.50.0.229
+
+Third window: ask the server for its own fingerprint, before you type yes
+  docker compose exec server ssh-keygen -l -f /etc/ssh/ssh_host_ed25519_key.pub
+
+Clean up
+  docker compose down

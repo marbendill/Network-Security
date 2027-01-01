@@ -35,6 +35,13 @@ They're written for beginners: every step says what you should see when it worke
 | Lab 15: Split One Switch Into Two VLANs on Kali Linux (video coming) | Same commands as in the video, in the Kali from the [VMware guide](windows-vmware-workstation/README.md). Use [`two-vlans/`](two-vlans/README.md) |
 | Lab 16: Add Static Routes by Hand, in Both Directions (video coming) | Same as in the video. Use [`static-routes/`](static-routes/README.md) |
 | Lab 17: Turn On OSPF, Then Break a Link (video coming) | Same as in the video. Use [`break-a-link/`](break-a-link/README.md) |
+| Lab 18: Capture a TCP Handshake, a Refusal and a Timeout (video coming) | Same as in the video. Use [`three-connections/`](three-connections/README.md) |
+| Lab 19: Turn On NAT and Watch Your Address Change (video coming) | Same as in the video. Use [`turn-on-nat/`](turn-on-nat/README.md) |
+| Lab 20: DHCP and DNS in Wireshark: Get an Address, Then Look Up a Name (video coming) | Same as in the video, but one command needs quotation marks in PowerShell. They're in the guide. Use [`names/`](names/README.md) |
+| Lab 21: Telnet vs SSH in Wireshark: Can You Read the Password? (video coming) | Same as in the video. Use [`telnet-ssh/`](telnet-ssh/README.md) |
+| Lab 22: HTTP vs HTTPS: Find a Password in Wireshark, Then Hide It (video coming) | Same as in the video. Use [`http-https/`](http-https/README.md) |
+| Lab 23: Build a WireGuard VPN Tunnel and Look Inside It (video coming) | Same as in the video. Use [`vpn-tunnel/`](vpn-tunnel/README.md) |
+| Lab 24: Write Your First Suricata Rule and Trigger an Alert (video coming) | Same as in the video. Use [`first-alert/`](first-alert/README.md) |
 
 ## All the labs
 
@@ -57,6 +64,13 @@ They're written for beginners: every step says what you should see when it worke
 | [`two-vlans/`](two-vlans/README.md) | Lab 15 (video coming): one switch and four computers made out of software, for a Kali VM |
 | [`static-routes/`](static-routes/README.md) | Lab 16 (video coming): two routers that don't know the way yet, for Windows, Mac and Linux |
 | [`break-a-link/`](break-a-link/README.md) | Lab 17 (video coming): three routers with OSPF, for Windows, Mac and Linux |
+| [`three-connections/`](three-connections/README.md) | Lab 18 (video coming): three computers and three connections to record, for Windows, Mac and Linux |
+| [`turn-on-nat/`](turn-on-nat/README.md) | Lab 19 (video coming): a router without NAT and a pretend internet, for Windows, Mac and Linux |
+| [`names/`](names/README.md) | Lab 20 (video coming): a computer without an address and a server that hands them out, for Windows, Mac and Linux |
+| [`telnet-ssh/`](telnet-ssh/README.md) | Lab 21 (video coming): two ways to sign in to the same computer, for Windows, Mac and Linux |
+| [`http-https/`](http-https/README.md) | Lab 22 (video coming): a sign-in page and its certificate, for Windows, Mac and Linux |
+| [`vpn-tunnel/`](vpn-tunnel/README.md) | Lab 23 (video coming): two locations and a tunnel between them, for Windows, Mac and Linux |
+| [`first-alert/`](first-alert/README.md) | Lab 24 (video coming): a web server and a box that watches the traffic, for Windows, Mac and Linux |
 
 Labs 1 and 3 to 9 are written steps, without files. To get everything at once, click the green **Code** button at the top of the page, and then **Download ZIP**.
 

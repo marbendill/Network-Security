@@ -1,0 +1,3 @@
+# The two public keys land in this folder while the lab runs. A private key never goes in here.
+*
+!.gitignore

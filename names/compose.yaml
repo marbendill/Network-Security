@@ -1,0 +1,57 @@
+# Lab 20: a computer without an address asks for one (DHCP), and then looks up a name (DNS). The server records it all into the folder captures.
+# No way out to the internet, no ports, nothing privileged.
+name: names
+
+x-computer: &computer
+  build: .
+  image: names
+  pull_policy: never  # built from the Dockerfile here, never downloaded under this name
+  init: true
+  cap_add: [NET_ADMIN, NET_RAW]  # to set and remove addresses, and to record packets with tcpdump
+  sysctls: { net.ipv6.conf.all.disable_ipv6: 1, net.ipv6.conf.default.disable_ipv6: 1 }
+
+services:
+  # One program, dnsmasq, does both jobs here: DHCP and DNS. Its settings are at the end of this file.
+  server:
+    <<: *computer
+    container_name: server
+    hostname: server
+    # the recorder doesn't write as root, so the folder captures has to be open to it (matters on Linux)
+    command: sh -c "chmod 1777 /captures; dnsmasq --conf-file=/etc/ghostlobby.conf; exec sleep infinity"
+    configs:
+      - { source: settings, target: /etc/ghostlobby.conf }
+      - { source: names, target: /etc/ghostlobby.hosts }
+    volumes: ["./captures:/captures"]
+    networks: { servers: { ipv4_address: 10.50.0.229 } }
+
+  # Docker gives every container an address. The command takes it away again, so this computer starts with none.
+  client:
+    <<: *computer
+    container_name: client
+    hostname: client
+    command: sh -c "ip address flush dev eth0; exec sleep infinity"
+    networks: { servers: { ipv4_address: 10.50.0.235 } }
+
+configs:
+  # dhcp-range: hands out .236 to .238, and each one is good for an hour (1h = 3,600 seconds)
+  # dhcp-option=3: the router's address (no router is running in this lab)
+  # dhcp-option=6: the DNS server's address, so this server's own one
+  # no-resolv, no-hosts, local: answer from the list below only, and say so when a name is not in it (don't ask any other DNS server)
+  settings:
+    content: |
+      dhcp-range=10.50.0.236,10.50.0.238,255.255.255.240,1h
+      dhcp-option=3,10.50.0.225
+      dhcp-option=6,10.50.0.229
+      dhcp-authoritative
+      no-resolv
+      no-hosts
+      local=/ghostlobby.test/
+      addn-hosts=/etc/ghostlobby.hosts
+  # The list of names: an address, a space, a name. You add the ticket page here.
+  names:
+    content: |
+      10.50.0.229 server.ghostlobby.test
+
+# "gateway" is the address Docker keeps for itself. It is the router's address in Ghost Lobby's plan, and no router is running here.
+networks:
+  servers: { driver: macvlan, internal: true, ipam: { config: [{ subnet: 10.50.0.224/28, gateway: 10.50.0.225 }] } }
